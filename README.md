@@ -8,6 +8,3 @@ You play has an gametester, and you run games into game (realy) for unlock doors
 
 I use Godot4 for build the project, and LibreSprite for sprite.
 I use AI ? Yes for FIND only, function for Godot. All Assets, Code, and Music was "Human certified" !
-
-# playtesting_loop
-
