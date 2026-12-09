@@ -85,11 +85,12 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dgfsc"]
-size = Vector2(20.5, 14)
+size = Vector2(30, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=563682317]
 light_mask = 2
 visibility_layer = 2
+z_index = 1
 script = ExtResource("1_rkbax")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=834276867]
@@ -104,5 +105,5 @@ hframes = 3
 libraries/ = SubResource("AnimationLibrary_8t03j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1077896226]
-position = Vector2(-0.25, -7)
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_dgfsc")

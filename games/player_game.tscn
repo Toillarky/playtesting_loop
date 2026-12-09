@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://diujxdtnw1q61"]
+
+[ext_resource type="Texture2D" uid="uid://b62owwwnj0bck" path="res://assets/game_player.png" id="1_m3hap"]
+[ext_resource type="Script" uid="uid://bn2m6ku56tqqt" path="res://games/player_game.gd" id="1_po487"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgfsc"]
+size = Vector2(12, 12)
+
+[sub_resource type="Animation" id="Animation_po487"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_o73j5"]
+resource_name = "attack_down"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [8, 9, 10]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sword/down:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_6hdjy"]
+resource_name = "attack_left"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sword/left:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_1ixex"]
+resource_name = "attack_right"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [11, 12, 13]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sword/right:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_vwqq7"]
+resource_name = "attack_up"
+length = 0.36666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sword/up:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_nhg71"]
+resource_name = "idle_left"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_natwm"]
+resource_name = "idle_right"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tsyn8"]
+_data = {
+&"RESET": SubResource("Animation_po487"),
+&"attack_down": SubResource("Animation_o73j5"),
+&"attack_left": SubResource("Animation_6hdjy"),
+&"attack_right": SubResource("Animation_1ixex"),
+&"attack_up": SubResource("Animation_vwqq7"),
+&"idle_left": SubResource("Animation_nhg71"),
+&"idle_right": SubResource("Animation_natwm")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eiqrc"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okknv"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfmc2"]
+size = Vector2(12, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kua3"]
+size = Vector2(12, 20)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2146207985 groups=["game_player", "game_player2"]]
+script = ExtResource("1_po487")
+
+[node name="player_hitbox" type="CollisionShape2D" parent="." unique_id=129937842]
+shape = SubResource("RectangleShape2D_dgfsc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1280631813]
+texture_filter = 1
+texture = ExtResource("1_m3hap")
+hframes = 14
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2046265077]
+libraries/ = SubResource("AnimationLibrary_tsyn8")
+autoplay = &"idle_left"
+
+[node name="sword" type="Area2D" parent="." unique_id=533987411]
+
+[node name="up" type="CollisionShape2D" parent="sword" unique_id=1038469070]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_eiqrc")
+disabled = true
+debug_color = Color(0.9933688, 0, 0.24539271, 0.41960785)
+
+[node name="down" type="CollisionShape2D" parent="sword" unique_id=1703850722]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_okknv")
+disabled = true
+debug_color = Color(0.8404441, 0, 0.10469181, 0.41960785)
+
+[node name="left" type="CollisionShape2D" parent="sword" unique_id=2081931368]
+position = Vector2(-10, 0)
+shape = SubResource("RectangleShape2D_rfmc2")
+disabled = true
+debug_color = Color(0.86873263, 0, 0.09147624, 0.41960785)
+
+[node name="right" type="CollisionShape2D" parent="sword" unique_id=1974823468]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_2kua3")
+disabled = true
+debug_color = Color(0.99999994, 0, 0.10808522, 0.41960785)

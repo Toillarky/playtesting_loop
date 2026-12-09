@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://btsb6f8k7k8v5"]
+
+[ext_resource type="Script" uid="uid://cagrdqed8ytn1" path="res://ui/credit.gd" id="1_flhs2"]
+[ext_resource type="Texture2D" uid="uid://ba553fnfjoq81" path="res://assets/pc_green.png" id="1_nw25j"]
+[ext_resource type="FontFile" uid="uid://dgc7thf3pyhhs" path="res://assets/undertale-deltarune-extended-fixed.otf" id="1_yr45q"]
+[ext_resource type="Texture2D" uid="uid://sqsp2qwy35n2" path="res://assets/player_move.png" id="3_flhs2"]
+[ext_resource type="Texture2D" uid="uid://npbqdouvjch6" path="res://assets/key_green.png" id="5_5aqcq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dgfsc"]
+font = ExtResource("1_yr45q")
+font_size = 32
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btbxr"]
+atlas = ExtResource("1_nw25j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr45q"]
+atlas = ExtResource("1_nw25j")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flhs2"]
+atlas = ExtResource("1_nw25j")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5aqcq"]
+atlas = ExtResource("1_nw25j")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h1h0"]
+atlas = ExtResource("1_nw25j")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3inv"]
+atlas = ExtResource("1_nw25j")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dgfsc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btbxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr45q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flhs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5aqcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h1h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3inv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdspg"]
+atlas = ExtResource("3_flhs2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1gyy"]
+atlas = ExtResource("3_flhs2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vdspg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdspg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1gyy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snom3"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0v83j"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v20ct"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktcps"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfo6w"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvh42"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjxwg"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ki4g"]
+atlas = ExtResource("5_5aqcq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wb26e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snom3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0v83j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v20ct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktcps")
+}],
+"loop": 1,
+"name": &"colect",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_nfo6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvh42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjxwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ki4g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eiqrc"]
+font = ExtResource("1_yr45q")
+
+[sub_resource type="LabelSettings" id="LabelSettings_okknv"]
+font = ExtResource("1_yr45q")
+
+[node name="Credit" type="Control" unique_id=1455286284]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_flhs2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1910226943]
+z_index = -1
+layout_mode = 0
+offset_right = 1157.0
+offset_bottom = 649.0
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="ColorRect" unique_id=171422557]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 48.0
+offset_right = 462.0
+offset_bottom = 113.0
+text = "Game by Toillarky"
+label_settings = SubResource("LabelSettings_dgfsc")
+
+[node name="pc" type="AnimatedSprite2D" parent="." unique_id=1632364636]
+texture_filter = 1
+position = Vector2(396, 168)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_dgfsc")
+autoplay = "default"
+
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=437765665]
+texture_filter = 1
+position = Vector2(344, 168)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_vdspg")
+autoplay = "default"
+
+[node name="keys" type="AnimatedSprite2D" parent="." unique_id=1631318890]
+texture_filter = 1
+position = Vector2(315, 264)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_wb26e")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="." unique_id=141673435]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 159.0
+offset_right = 320.0
+offset_bottom = 192.0
+text = "That's spirtes by me ->"
+label_settings = SubResource("LabelSettings_eiqrc")
+
+[node name="Label2" type="Label" parent="." unique_id=11968125]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 213.0
+offset_right = 323.0
+offset_bottom = 282.0
+text = "Key idea by Lesiakower
+and refund by me ->"
+label_settings = SubResource("LabelSettings_eiqrc")
+
+[node name="ESC for return" type="Label" parent="." unique_id=419338201]
+layout_mode = 0
+offset_left = 993.0
+offset_top = 612.0
+offset_right = 1143.0
+offset_bottom = 645.0
+text = "ESC for return"
+label_settings = SubResource("LabelSettings_okknv")
