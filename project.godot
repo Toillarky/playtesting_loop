@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Main="*uid://b1mkibdusqpdg"
+Key="*uid://b5mic7yxi6cq2"
 
 [display]
 

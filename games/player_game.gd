@@ -27,9 +27,19 @@ func _physics_process(_delta: float) -> void:
 	else :
 		velocity.y = 0
 		velocity.x = 0
-
+	
+	if velocity.x < 0 :
+		$AnimationPlayer.play("idle_left")
+		direction_to_left = true
+	elif velocity.x > 0:
+		$AnimationPlayer.play("idle_right")
+		direction_to_left = false
+	elif direction_to_left == true :
+		$AnimationPlayer.play("idle_left")
+	else :
+		$AnimationPlayer.play("idle_right")
+	
 	move_and_slide()
-	animation()
 
 func animation():
 	if Input.is_action_just_pressed("attack"):

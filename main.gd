@@ -6,20 +6,17 @@ var read_data: bool = false
 
 var is_attacking: bool = false
 var game_player_position: Vector2
-var hurt = false
+var hurt: bool = false
 
-func _ready() -> void:
-	pass
 
 func _process(_delta: float) -> void:
 	if read_data == true :
-		room_select() # reload played scene
-	
+		room_select()
+		read_data = false
 	
 	if is_attacking == true :
 		await get_tree().create_timer(0.5).timeout
 		is_attacking = false
-
 
 func room_select():
 	if room_number == 1 :

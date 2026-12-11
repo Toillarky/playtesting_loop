@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://sphv5lohvh1e" path="res://assets/desk.png" id="5_wtghc"]
 [ext_resource type="Texture2D" uid="uid://7qohvmrc3go7" path="res://assets/pc_red.png" id="6_ckbjm"]
 [ext_resource type="Texture2D" uid="uid://j1x8hcmbt5i1" path="res://assets/pc_blue.png" id="7_hckk2"]
+[ext_resource type="Texture2D" uid="uid://cnc5myt778xvk" path="res://assets/unlock_wall_green.png" id="9_1wwv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_no4gc"]
 texture = ExtResource("2_83vct")
@@ -303,6 +304,49 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b44qn"]
+texture = ExtResource("9_1wwv2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+0:0/0/terrains_peering_bit/left_side = 0
+0:0/0/terrains_peering_bit/top_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/left_side = 0
+1:0/0/terrains_peering_bit/top_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0/terrains_peering_bit/right_side = 0
+2:0/0/terrains_peering_bit/left_side = 0
+2:0/0/terrains_peering_bit/top_side = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_okknv"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "lock"
+terrain_set_0/terrain_0/color = Color(0.34117648, 0.42352942, 0.8392157, 1)
+sources/0 = SubResource("TileSetAtlasSource_b44qn")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgfsc"]
+size = Vector2(30.5, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eiqrc"]
+
 [node name="map_1" type="Node2D" unique_id=1965983450]
 script = ExtResource("1_7jyv7")
 
@@ -311,7 +355,7 @@ position = Vector2(224, 141)
 zoom = Vector2(3, 3)
 script = ExtResource("1_no4gc")
 
-[node name="Player" parent="." unique_id=563682317 instance=ExtResource("1_uwg2i")]
+[node name="Player" parent="." unique_id=563682317 groups=["player"] instance=ExtResource("1_uwg2i")]
 position = Vector2(78, 266)
 collision_mask = 2
 
@@ -377,3 +421,30 @@ autoplay = "default"
 position = Vector2(0, 26)
 
 [node name="games" type="Node2D" parent="." unique_id=192811372]
+
+[node name="door_lock" type="Node2D" parent="." unique_id=1335433961]
+
+[node name="green_door" type="TileMapLayer" parent="door_lock" unique_id=1010618791]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD1/woAAAAAAAAAAAD1/wkAAAABAAAAAAD1/wgAAAABAAAAAAD1/wcAAAABAAAAAAD1/wsAAAABAAAAAAD1/w0AAAACAAAAAAD1/wwAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_okknv")
+
+[node name="red_door" type="TileMapLayer" parent="door_lock" unique_id=55723042]
+
+[node name="blue_door" type="TileMapLayer" parent="door_lock" unique_id=609887921]
+
+[node name="door" type="Node2D" parent="." unique_id=611896545]
+
+[node name="exit" type="Area2D" parent="door" unique_id=403383818]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door/exit" unique_id=1993538975]
+position = Vector2(-433.25, 304)
+shape = SubResource("RectangleShape2D_dgfsc")
+
+[node name="enter" type="Area2D" parent="door" unique_id=651989268]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door/enter" unique_id=933219537]
+shape = SubResource("RectangleShape2D_eiqrc")
+
+[connection signal="body_entered" from="door/exit" to="." method="_on_exit_body_entered"]
+[connection signal="body_entered" from="door/enter" to="." method="_on_enter_body_entered"]

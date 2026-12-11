@@ -16,10 +16,9 @@ func _physics_process(_delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
-	
-	
 	move_and_slide()
 	animation()
+
 
 func animation():
 	if velocity.y < 0:

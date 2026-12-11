@@ -1,5 +1,9 @@
 extends Node2D
 
+var level_at_top = "res://map/level_1/map_1.tscn"
+
+
+
 var have_key = false
 @onready var player: CharacterBody2D = $Player
 @onready var FadeSquare: ColorRect = $FadeSquare
@@ -17,10 +21,10 @@ func _process(_delta: float) -> void:
 	Main.game_player_position = player.global_position
 	if Input.is_action_just_pressed("ui_cancel"):
 		Main.hurt = false
-		get_tree().change_scene_to_file("res://map/level_1/map_1.tscn")
+		get_tree().change_scene_to_file(level_at_top)
 	
 	if have_key == true :
-		get_tree().change_scene_to_file("res://map/level_1/map_1.tscn")
+		get_tree().change_scene_to_file(level_at_top)
 	
 	if Main.hurt == true and Input.is_action_just_pressed("interact"):
 		Main.hurt = false
@@ -29,20 +33,17 @@ func _process(_delta: float) -> void:
 	
 	distance_1 = monster.global_position.distance_to(Main.game_player_position)
 	if Main.is_attacking == true :
-		if distance_1 <= 20 :
+		if distance_1 <= 30 :
 			monster.visible = false
 	elif distance_1 <= 10 :
 		Main.hurt = true
 		player.global_position = marker.global_position
 		print("hurt")
 
-func _on_area_2d_body_exited(body: Node2D) -> void:
-	if body.is_in_group("game_player"):
-		Main.hurt = true
-		player.global_position = marker.global_position
-		print("hurt")
-
-
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("game_player"):
 		key.play("colect")
+		Key.green_key_1 = true
+		await get_tree().create_timer(1).timeout
+		get_tree().change_scene_to_file(level_at_top)
+		
