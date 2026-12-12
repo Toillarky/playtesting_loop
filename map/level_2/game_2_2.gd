@@ -1,6 +1,6 @@
 extends Node2D
 
-var level_at_top = "res://map/level_1/map_1.tscn"
+var level_at_top = "res://map/level_2/level_2.tscn"
 
 
 
@@ -11,8 +11,12 @@ var have_key = false
 @onready var monster: CharacterBody2D = $monster
 @onready var marker: Marker2D = $FadeSquare/Marker2D
 @onready var key: AnimatedSprite2D = $key
+@onready var monster2: CharacterBody2D = $monster2
+
+@onready var SFX = $SFXplayer
 
 var distance_1 = 50
+var distance_2 = 50
 
 func _ready() -> void:
 	pass
@@ -22,7 +26,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		Main.hurt = false
 		get_tree().change_scene_to_file(level_at_top)
-	
+		
 	if have_key == true :
 		get_tree().change_scene_to_file(level_at_top)
 	
@@ -32,10 +36,8 @@ func _process(_delta: float) -> void:
 	
 	
 	distance_1 = monster.global_position.distance_to(Main.game_player_position)
-	if Main.is_attacking == true :
-		if distance_1 <= 30 :
-			monster.visible = false
-	elif distance_1 <= 10 :
+	distance_2 = monster2.global_position.distance_to(Main.game_player_position)
+	if distance_1 <= 10 or distance_2 <= 10:
 		Main.hurt = true
 		player.global_position = marker.global_position
 		print("hurt")
@@ -43,7 +45,8 @@ func _process(_delta: float) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("game_player"):
 		key.play("colect")
-		Key.green_key_1 = true
+		SFX.play()
+		Key.red_key_2 = true
 		await get_tree().create_timer(1).timeout
 		get_tree().change_scene_to_file(level_at_top)
 		

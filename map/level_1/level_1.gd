@@ -1,10 +1,19 @@
 extends Node2D
 
-var green_pc_go = "res://map/level_1/map_1-1.tscn"
+var green_pc_go = "res://map/level_1/game_1-1.tscn"
+var red_pc_go = "room"
+var blue_pc_go = "room"
 
-
-var next_room = "res://map/level_2/map_2.tscn"
+var next_room = "res://map/level_2/level_2.tscn"
 var previous_room = "nothing."
+
+var green_key_val = Key.green_key_1
+var red_key_val = Key.green_key_1
+var blue_key_val = Key.green_key_1
+
+var room = 1.0
+
+#==============================================================================#
 
 @onready var player: CharacterBody2D = $Player
 @onready var green_pc: AnimatedSprite2D = $green_pc
@@ -13,11 +22,16 @@ var previous_room = "nothing."
 @onready var marker_red: Marker2D = $red_pc/Marker2D
 @onready var blue_pc: AnimatedSprite2D = $blue_pc
 @onready var marker_blue: Marker2D = $blue_pc/Marker2D
-@onready var spawn: Marker2D = $spawn
+@onready var enter_marker: Marker2D = $door/enter_marker
+@onready var exit_marker: Marker2D = $door/exit_marker
 
 @onready var green_door: TileMapLayer = $door_lock/green_door
 @onready var red_door: TileMapLayer = $door_lock/red_door
 @onready var blue_door: TileMapLayer = $door_lock/blue_door
+
+@onready var MUSIC = $AudioStreamPlayer2D
+@onready var SFX = $SFXplayer
+
 
 
 var distance_green = 1000
@@ -33,17 +47,18 @@ var blue_key = false
 var red_key = false
 
 func _ready() -> void:
+	MUSIC.play()
 	tp_what_pc()
 	green_pc.play("default")
 	red_pc.play("default")
 	blue_pc.play("default")
-	if Key.green_key_1 == true :
+	if green_key_val == true :
 		green_pc.play("validated")
 		green_door.enabled = false
-	if red_pc_validated == true :
+	if red_key_val == true :
 		red_pc.play("validated")
 		red_door.enabled = false
-	if blue_pc_validated == true : 
+	if blue_key_val == true : 
 		blue_pc.play("validated")
 		blue_door.enabled = false
 	
@@ -56,12 +71,22 @@ func _process(_delta: float) -> void:
 	
 	if distance_green <= 50 and Input.is_action_just_pressed("interact") :
 		Main.what_pc = "green_pc"
-		Main.room_number = 1.0
+		Main.room_number = room
+		SFX.play()
+		await  get_tree().create_timer(0.5).timeout
 		get_tree().change_scene_to_file(green_pc_go)
 	elif distance_red <= 50 and Input.is_action_just_pressed("interact"):
-		pass
+		Main.what_pc = "red_pc"
+		Main.room_number = room
+		SFX.play()
+		await  get_tree().create_timer(0.5).timeout
+		get_tree().change_scene_to_file(red_pc_go)
 	elif distance_blue <= 50 and Input.is_action_just_pressed("interact"):
-		pass
+		Main.what_pc = "blue_pc"
+		Main.room_number = room
+		SFX.play()
+		await  get_tree().create_timer(0.5).timeout
+		get_tree().change_scene_to_file(blue_pc_go)
 
 func tp_what_pc():
 	if Main.what_pc == "green_pc": 
@@ -70,6 +95,8 @@ func tp_what_pc():
 		player.global_position = marker_red.global_position
 	elif Main.what_pc == "blue_pc":
 		player.global_position = marker_blue.global_position
+	else :
+		player.global_position = enter_marker.global_position
 
 
 func _on_exit_body_entered(body: Node2D) -> void:

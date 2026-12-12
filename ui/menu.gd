@@ -8,7 +8,7 @@ func _process(_delta: float) -> void:
 	pass
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://map/level_1/map_1.tscn")
+	get_tree().change_scene_to_file("res://map/level_1/level_1.tscn")
 
 func _on_credit_pressed() -> void:
 	get_tree().change_scene_to_file("res://ui/credit.tscn")

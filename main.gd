@@ -8,7 +8,6 @@ var is_attacking: bool = false
 var game_player_position: Vector2
 var hurt: bool = false
 
-
 func _process(_delta: float) -> void:
 	if read_data == true :
 		room_select()

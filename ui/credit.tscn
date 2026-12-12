@@ -157,6 +157,13 @@ font = ExtResource("1_yr45q")
 [sub_resource type="LabelSettings" id="LabelSettings_okknv"]
 font = ExtResource("1_yr45q")
 
+[sub_resource type="LabelSettings" id="LabelSettings_rfmc2"]
+font = ExtResource("1_yr45q")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_2kua3"]
+font = ExtResource("1_yr45q")
+
 [node name="Credit" type="Control" unique_id=1455286284]
 layout_mode = 3
 anchors_preset = 15
@@ -184,21 +191,21 @@ label_settings = SubResource("LabelSettings_dgfsc")
 
 [node name="pc" type="AnimatedSprite2D" parent="." unique_id=1632364636]
 texture_filter = 1
-position = Vector2(396, 168)
+position = Vector2(521, 188)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_dgfsc")
 autoplay = "default"
 
 [node name="player" type="AnimatedSprite2D" parent="." unique_id=437765665]
 texture_filter = 1
-position = Vector2(344, 168)
+position = Vector2(450, 185)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_vdspg")
 autoplay = "default"
 
 [node name="keys" type="AnimatedSprite2D" parent="." unique_id=1631318890]
 texture_filter = 1
-position = Vector2(315, 264)
+position = Vector2(821, 236)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_wb26e")
 autoplay = "default"
@@ -206,20 +213,10 @@ autoplay = "default"
 [node name="Label" type="Label" parent="." unique_id=141673435]
 layout_mode = 0
 offset_left = 74.0
-offset_top = 159.0
-offset_right = 320.0
-offset_bottom = 192.0
-text = "That's spirtes by me ->"
-label_settings = SubResource("LabelSettings_eiqrc")
-
-[node name="Label2" type="Label" parent="." unique_id=11968125]
-layout_mode = 0
-offset_left = 77.0
-offset_top = 213.0
-offset_right = 323.0
-offset_bottom = 282.0
-text = "Key idea by Lesiakower
-and refund by me ->"
+offset_top = 173.0
+offset_right = 405.0
+offset_bottom = 206.0
+text = "spirtes and tiles maps by me ->"
 label_settings = SubResource("LabelSettings_eiqrc")
 
 [node name="ESC for return" type="Label" parent="." unique_id=419338201]
@@ -230,3 +227,21 @@ offset_right = 1143.0
 offset_bottom = 645.0
 text = "ESC for return"
 label_settings = SubResource("LabelSettings_okknv")
+
+[node name="Label3" type="Label" parent="." unique_id=152931878]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 476.0
+offset_right = 850.0
+offset_bottom = 541.0
+text = "For the MFG Gambler's Jam"
+label_settings = SubResource("LabelSettings_rfmc2")
+
+[node name="Label4" type="Label" parent="." unique_id=8211574]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 216.0
+offset_right = 755.0
+offset_bottom = 249.0
+text = "Sounds and Musics by: Osynthw, ALEXIS_GAMING_CAM and LitUpSubway"
+label_settings = SubResource("LabelSettings_2kua3")

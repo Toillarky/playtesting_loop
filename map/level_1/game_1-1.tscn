@@ -1,15 +1,16 @@
 [gd_scene format=4 uid="uid://dtpcn3naj65dx"]
 
-[ext_resource type="Script" uid="uid://uvokobfhf8k3" path="res://map/level_1/map_1_1.gd" id="1_ei72w"]
-[ext_resource type="PackedScene" uid="uid://diujxdtnw1q61" path="res://games/player_game.tscn" id="1_hewap"]
-[ext_resource type="Script" uid="uid://d0taewhx5jkdn" path="res://player/player_camera.gd" id="2_qs1s8"]
-[ext_resource type="PackedScene" uid="uid://bt6ymxlls225y" path="res://games/monster.tscn" id="3_arj8h"]
-[ext_resource type="Texture2D" uid="uid://batqjv34vwg0c" path="res://assets/game_tileset.png" id="4_qs1s8"]
-[ext_resource type="FontFile" uid="uid://dgc7thf3pyhhs" path="res://assets/undertale-deltarune-extended-fixed.otf" id="6_3ypkp"]
-[ext_resource type="Texture2D" uid="uid://npbqdouvjch6" path="res://assets/key_green.png" id="7_sqejd"]
+[ext_resource type="Script" uid="uid://uvokobfhf8k3" path="res://map/level_1/game_1-1.gd" id="1_qrj2l"]
+[ext_resource type="Script" uid="uid://d0taewhx5jkdn" path="res://player/player_camera.gd" id="2_j3pfs"]
+[ext_resource type="PackedScene" uid="uid://diujxdtnw1q61" path="res://games/player_game.tscn" id="3_5sar3"]
+[ext_resource type="PackedScene" uid="uid://bt6ymxlls225y" path="res://games/monster.tscn" id="4_imdqb"]
+[ext_resource type="Texture2D" uid="uid://batqjv34vwg0c" path="res://assets/game_tileset.png" id="5_baeoq"]
+[ext_resource type="FontFile" uid="uid://dgc7thf3pyhhs" path="res://assets/undertale-deltarune-extended-fixed.otf" id="6_d6pdp"]
+[ext_resource type="Texture2D" uid="uid://npbqdouvjch6" path="res://assets/key_green.png" id="7_xqgnw"]
+[ext_resource type="AudioStream" uid="uid://c74gsrtnduvnd" path="res://assets/colect.mp3" id="8_j3pfs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ypkp"]
-texture = ExtResource("4_qs1s8")
+texture = ExtResource("5_baeoq")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -40,42 +41,42 @@ terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_3ypkp")
 
 [sub_resource type="LabelSettings" id="LabelSettings_eiqrc"]
-font = ExtResource("6_3ypkp")
+font = ExtResource("6_d6pdp")
 font_size = 32
 
 [sub_resource type="LabelSettings" id="LabelSettings_dgfsc"]
-font = ExtResource("6_3ypkp")
+font = ExtResource("6_d6pdp")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_snom3"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0v83j"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v20ct"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ktcps"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nfo6w"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pvh42"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vjxwg"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ki4g"]
-atlas = ExtResource("7_sqejd")
+atlas = ExtResource("7_xqgnw")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s3by2"]
@@ -119,18 +120,18 @@ animations = [{
 radius = 9.0
 
 [node name="Node2D" type="Node2D" unique_id=314966791]
-script = ExtResource("1_ei72w")
+script = ExtResource("1_qrj2l")
 
 [node name="player_camera" type="Camera2D" parent="." unique_id=1372816607]
 texture_filter = 1
 zoom = Vector2(3, 3)
-script = ExtResource("2_qs1s8")
+script = ExtResource("2_j3pfs")
 
-[node name="Player" parent="." unique_id=2146207985 instance=ExtResource("1_hewap")]
+[node name="Player" parent="." unique_id=2146207985 instance=ExtResource("3_5sar3")]
 position = Vector2(-101, -8)
 collision_mask = 2
 
-[node name="monster" parent="." unique_id=1250826719 instance=ExtResource("3_arj8h")]
+[node name="monster" parent="." unique_id=1250826719 instance=ExtResource("4_imdqb")]
 position = Vector2(-392, 15)
 script = null
 
@@ -185,6 +186,9 @@ autoplay = "default"
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_do4em")
 debug_color = Color(0, 0.63663113, 0.40641937, 0.41960785)
+
+[node name="SFXplayer" type="AudioStreamPlayer2D" parent="." unique_id=672109779]
+stream = ExtResource("8_j3pfs")
 
 [connection signal="area_entered" from="key/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="key/Area2D" to="." method="_on_area_2d_body_entered"]
