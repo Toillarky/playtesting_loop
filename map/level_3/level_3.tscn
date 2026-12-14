@@ -532,3 +532,5 @@ parameters/looping = true
 
 [node name="SFXplayer" type="AudioStreamPlayer2D" parent="." unique_id=864964255]
 stream = ExtResource("10_y5ru0")
+
+[connection signal="body_entered" from="door/exit" to="." method="_on_exit_body_entered"]
