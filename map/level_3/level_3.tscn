@@ -415,12 +415,12 @@ size = Vector2(96, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d6xo2"]
 
-[node name="Node2D" type="Node2D" unique_id=2045788841]
+[node name="Node2D2" type="Node2D" unique_id=2045788841]
 script = ExtResource("1_1a5r8")
 
 [node name="player_camera" type="Camera2D" parent="." unique_id=2146496247]
-position = Vector2(97, 538)
-zoom = Vector2(3, 3)
+position = Vector2(97, 548)
+zoom = Vector2(2, 2)
 script = ExtResource("1_ny7dh")
 
 [node name="Player" parent="." unique_id=563682317 groups=["player"] instance=ExtResource("2_a8rnf")]

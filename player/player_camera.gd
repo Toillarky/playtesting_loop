@@ -10,7 +10,7 @@ var follow_speed: float = 15000.0
 
 func _ready() -> void:
 	setup_camera_limits()
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.2).timeout
 	
 	follow_speed = 150.0
 	FadeSquare.modulate.a = 1.0
@@ -19,6 +19,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	
+	
+	
 	update_camera_position(delta)
 	if Main.hurt == true :
 		global_position = player.global_position
@@ -47,24 +50,24 @@ func update_camera_position(delta):
 	var player_pos = player.global_position
 	var camera_pos = global_position
 	var fade_pos = FadeSquare.global_position
-
+	
 	
 	var target_pos = camera_pos
 	var target_fade = fade_pos
-
+	
 	
 	if abs(player_pos.x - camera_pos.x) > horizontal_dead_zone :
 		target_pos.x = player_pos.x
 		target_fade.x = player_pos.x
-
-		
+	
+	
 	if player_pos.y < camera_pos.y - vertical_dead_zone :
 		target_pos.y = player_pos.y
 	elif player_pos.y > camera_pos.y + vertical_dead_zone :
 		target_pos.y = player_pos.y
 	
 	position.x = move_toward(position.x, target_pos.x, follow_speed * delta)
-
+	
 	if player_pos.y > camera_pos.y :
 		position.y = move_toward(position.y, target_pos.y, player.velocity.y * delta)
 	else: 

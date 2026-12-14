@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dcowql7ohhr7n"]
+
+[ext_resource type="Script" uid="uid://b1oqkjaox3gil" path="res://ui/end_screen.gd" id="1_s243q"]
+[ext_resource type="FontFile" uid="uid://dgc7thf3pyhhs" path="res://assets/undertale-deltarune-extended-fixed.otf" id="2_7ibj4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dgfsc"]
+font = ExtResource("2_7ibj4")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_eiqrc"]
+font = ExtResource("2_7ibj4")
+
+[sub_resource type="LabelSettings" id="LabelSettings_okknv"]
+font = ExtResource("2_7ibj4")
+
+[node name="Control" type="Control" unique_id=1676750095]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s243q")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1962593944]
+layout_mode = 0
+offset_right = 1171.0
+offset_bottom = 659.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1553318917]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 155.0
+offset_right = 564.0
+offset_bottom = 220.0
+text = "Thanks for playing !"
+label_settings = SubResource("LabelSettings_dgfsc")
+uppercase = true
+
+[node name="Label2" type="Label" parent="." unique_id=1797589558]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 267.0
+offset_right = 808.0
+offset_bottom = 444.0
+text = "It's my first finish game
+So is realy not perfect, but is the creation of a games fan.
+I realy think i can do better but school and family stil exist.
+So, Thanks You REALY much for play :3
+See you in my future games !"
+label_settings = SubResource("LabelSettings_eiqrc")
+
+[node name="Label3" type="Label" parent="." unique_id=1860513466]
+layout_mode = 0
+offset_left = 907.0
+offset_top = 612.0
+offset_right = 1142.0
+offset_bottom = 645.0
+text = "ESC for return to menu"
+label_settings = SubResource("LabelSettings_okknv")

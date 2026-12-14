@@ -13,9 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://cttpewvh0ycs2" path="res://assets/unlock_wall_blue.png" id="10_p4ir8"]
 [ext_resource type="AudioStream" uid="uid://c2qmyp8a4v7vo" path="res://assets/music.mp3" id="11_bbg1e"]
 [ext_resource type="AudioStream" uid="uid://bwtgf5aalkkt1" path="res://assets/open.mp3" id="12_w3g3b"]
-[ext_resource type="Texture2D" uid="uid://c3tyjs8duxmq3" path="res://assets/key_red.png" id="14_8clb8"]
+[ext_resource type="Texture2D" uid="uid://npbqdouvjch6" path="res://assets/key_green.png" id="14_8clb8"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2icja"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8clb8"]
 texture = ExtResource("3_8clb8")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -78,7 +78,7 @@ texture_region_size = Vector2i(32, 32)
 8:0/0/terrains_peering_bit/left_side = 0
 8:0/0/terrains_peering_bit/top_side = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t3g6x"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jbpft"]
 texture = ExtResource("4_jbpft")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -98,10 +98,10 @@ physics_layer_0/collision_layer = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "wall"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_2icja")
-sources/1 = SubResource("TileSetAtlasSource_t3g6x")
+sources/0 = SubResource("TileSetAtlasSource_8clb8")
+sources/1 = SubResource("TileSetAtlasSource_jbpft")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fchgs"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8ac3"]
 texture = ExtResource("4_jbpft")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -121,7 +121,7 @@ physics_layer_0/collision_layer = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "desk"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_fchgs")
+sources/0 = SubResource("TileSetAtlasSource_u8ac3")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7jyv7"]
 atlas = ExtResource("5_u8ac3")
@@ -309,7 +309,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mi60i"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k41jh"]
 texture = ExtResource("8_j1atf")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -345,9 +345,9 @@ physics_layer_0/collision_layer = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "lock"
 terrain_set_0/terrain_0/color = Color(0.34117648, 0.42352942, 0.8392157, 1)
-sources/0 = SubResource("TileSetAtlasSource_mi60i")
+sources/0 = SubResource("TileSetAtlasSource_k41jh")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3b7j0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jnhp7"]
 texture = ExtResource("9_y215c")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -377,9 +377,9 @@ physics_layer_0/collision_layer = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_3b7j0")
+sources/0 = SubResource("TileSetAtlasSource_jnhp7")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nfrui"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j1atf"]
 texture = ExtResource("10_p4ir8")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -409,42 +409,42 @@ physics_layer_0/collision_layer = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_nfrui")
+sources/0 = SubResource("TileSetAtlasSource_j1atf")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fufee"]
 size = Vector2(96, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kpi7u"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mfd85"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbpft"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xjgp6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8ac3"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(160, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ije0s"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_k41jh"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(192, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jhth5"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnhp7"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(224, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dx8wq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1atf"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ucg3o"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y215c"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dehaf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4ir8"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f4n1e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbg1e"]
 atlas = ExtResource("14_8clb8")
 region = Rect2(96, 0, 32, 32)
 
@@ -452,16 +452,16 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mfd85")
+"texture": SubResource("AtlasTexture_jbpft")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xjgp6")
+"texture": SubResource("AtlasTexture_u8ac3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ije0s")
+"texture": SubResource("AtlasTexture_k41jh")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jhth5")
+"texture": SubResource("AtlasTexture_jnhp7")
 }],
 "loop": 0,
 "name": &"colect",
@@ -469,16 +469,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dx8wq")
+"texture": SubResource("AtlasTexture_j1atf")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ucg3o")
+"texture": SubResource("AtlasTexture_y215c")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dehaf")
+"texture": SubResource("AtlasTexture_p4ir8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f4n1e")
+"texture": SubResource("AtlasTexture_bbg1e")
 }],
 "loop": 1,
 "name": &"default",
@@ -492,12 +492,12 @@ radius = 9.0
 script = ExtResource("1_8qldo")
 
 [node name="player_camera" type="Camera2D" parent="." unique_id=1215885897]
-position = Vector2(97, 538)
-zoom = Vector2(3, 3)
+position = Vector2(165, 897)
+zoom = Vector2(2, 2)
 script = ExtResource("1_ksqe6")
 
 [node name="Player" parent="." unique_id=563682317 groups=["player"] instance=ExtResource("2_8qldo")]
-position = Vector2(99, 524)
+position = Vector2(117, 883)
 collision_mask = 2
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=452935732]
@@ -595,7 +595,7 @@ position = Vector2(11, 3)
 shape = SubResource("RectangleShape2D_kpi7u")
 
 [node name="enter_marker" type="Marker2D" parent="door" unique_id=511944381]
-position = Vector2(92, 543)
+position = Vector2(110, 902)
 
 [node name="exit_marker" type="Marker2D" parent="door" unique_id=1590881511]
 position = Vector2(-369, 416)
@@ -612,7 +612,6 @@ texture_filter = 1
 position = Vector2(367, 836)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_jbpft")
-animation = &"colect"
 autoplay = "default"
 
 [node name="Area2D" type="Area2D" parent="key" unique_id=899205204]

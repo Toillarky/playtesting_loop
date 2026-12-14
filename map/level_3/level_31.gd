@@ -1,15 +1,15 @@
 extends Node2D
 
-var green_pc_go = "res://map/level_2/game_2-1.tscn"
-var red_pc_go = "res://map/level_2/game_2-2.tscn"
-var blue_pc_go = "room"
+var green_pc_go = "res://map/level_3/game_313.tscn"
+var red_pc_go = "res://map/level_3/game_311.tscn"
+var blue_pc_go = "res://map/level_3/game_312.tscn"
 
 var next_room = "res://map/level_3/level_3.tscn"
-var previous_room = "res://map/level_1/level_1.tscn"
+var previous_room = "res://map/level_3/level_3.tscn"
 
-var green_key_val = Key.green_key_2
-var red_key_val = Key.red_key_2
-var blue_key_val = Key.blue_key_2
+var green_key_val = Key.green_key_31
+var red_key_val = Key.red_key_31
+var blue_key_val = Key.blue_key_31
 
 var room = 1.0
 
@@ -112,6 +112,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		key.play("colect")
 		SFX.play()
-		Key.red_key_2 = true
+		Key.green_key_3 = true
 		await get_tree().create_timer(1).timeout
 		get_tree().change_scene_to_file(previous_room)

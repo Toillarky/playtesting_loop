@@ -164,6 +164,9 @@ font_size = 32
 [sub_resource type="LabelSettings" id="LabelSettings_2kua3"]
 font = ExtResource("1_yr45q")
 
+[sub_resource type="LabelSettings" id="LabelSettings_2xlp1"]
+font = ExtResource("1_yr45q")
+
 [node name="Credit" type="Control" unique_id=1455286284]
 layout_mode = 3
 anchors_preset = 15
@@ -245,3 +248,12 @@ offset_right = 755.0
 offset_bottom = 249.0
 text = "Sounds and Musics by: Osynthw, ALEXIS_GAMING_CAM and LitUpSubway"
 label_settings = SubResource("LabelSettings_2kua3")
+
+[node name="Label2" type="Label" parent="." unique_id=1272513146]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 529.0
+offset_right = 823.0
+offset_bottom = 675.0
+text = "I don't have time for do more and better T-T"
+label_settings = SubResource("LabelSettings_2xlp1")

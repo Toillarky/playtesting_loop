@@ -1,15 +1,15 @@
 extends Node2D
 
-var green_pc_go = "res://map/level_2/game_2-1.tscn"
-var red_pc_go = "res://map/level_2/game_2-2.tscn"
-var blue_pc_go = "room"
+var green_pc_go = "res://map/level_3/level_31.tscn"
+var red_pc_go = "res://map/level_3/level_32.tscn"
+var blue_pc_go = "res://map/level_3/level_33.tscn"
 
-var next_room = "res://map/level_3/level_3.tscn"
+var next_room = "res://ui/end_screen"
 var previous_room = "res://map/level_1/level_1.tscn"
 
-var green_key_val = Key.green_key_2
-var red_key_val = Key.red_key_2
-var blue_key_val = Key.blue_key_2
+var green_key_val = Key.green_key_3
+var red_key_val = Key.red_key_3
+var blue_key_val = Key.blue_key_3
 
 var room = 1.0
 
@@ -75,13 +75,13 @@ func _process(_delta: float) -> void:
 		await  get_tree().create_timer(0.5).timeout
 		get_tree().change_scene_to_file(green_pc_go)
 	elif distance_red <= 50 and Input.is_action_just_pressed("interact"):
-		Main.what_pc = "red_pc"
+		Main.what_pc = "green_pc"
 		Main.room_number = room
 		SFX.play()
 		await  get_tree().create_timer(0.5).timeout
 		get_tree().change_scene_to_file(red_pc_go)
 	elif distance_blue <= 50 and Input.is_action_just_pressed("interact"):
-		Main.what_pc = "blue_pc"
+		Main.what_pc = "green_pc"
 		Main.room_number = room
 		SFX.play()
 		await  get_tree().create_timer(0.5).timeout
